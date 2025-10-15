@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas de Funcionalidad del Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .header-info {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .header-info p {
+            margin: 0.3rem 0;
+        }
+
+        /* Navegación */
+        nav {
+            background: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            padding: 0;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #34495e;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Secciones */
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .code-box {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav a {
+                padding: 0.8rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Realización de Pruebas de Funcionalidad del Software</h1>
+        <div class="header-info">
+            <p><strong>Evidencia:</strong> GA10-220501097-AA7-EV01</p>
+            <p><strong>Programa:</strong> Análisis y Desarrollo de Sistemas de Información (ADSO)</p>
+            <p><strong>Instructor:</strong> Julián Loaiza</p>
+            <p><strong>Aprendiz:</strong> José Luis Zúñiga</p>
+            <p><strong>Ficha:</strong> 2885494</p>
+            <p><strong>Centro de la Tecnología de la Manufactura Avanzada - SENA</strong></p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduccion">Introducción</a></li>
+            <li><a href="#dominio">Verificación de Dominio</a></li>
+            <li><a href="#exploradores">Exploradores Web</a></li>
+            <li><a href="#movil">Vista Móvil</a></li>
+            <li><a href="#elementos">Elementos a Probar</a></li>
+            <li><a href="#conclusiones">Conclusiones</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="introduccion">
+            <h2>Introducción</h2>
+            <p>Las pruebas de funcionalidad en aplicaciones web publicadas en internet son esenciales para garantizar que los usuarios tengan una experiencia óptima. Este documento presenta una guía práctica sobre cómo realizar pruebas efectivas en sitios web desplegados, abordando aspectos críticos como la configuración de dominios, compatibilidad entre navegadores y validación de elementos funcionales.</p>
+            <p>En el contexto actual del desarrollo web, donde los usuarios acceden desde múltiples dispositivos y navegadores, es fundamental implementar procesos de testing que aseguren la calidad, accesibilidad y rendimiento de nuestras aplicaciones en todos los escenarios posibles.</p>
+        </section>
+
+        <section id="dominio">
+            <h2>¿Cómo Verificar si un Dominio Está Bien Configurado?</h2>
+            <p>La correcta configuración del dominio es fundamental para que los usuarios puedan acceder a tu aplicación web. A continuación, se presentan los métodos principales para verificarlo:</p>
+            
+            <h3>1. Verificación de Registros DNS</h3>
+            <ul>
+                <li><strong>Herramientas en línea:</strong> Utilizar servicios como DNS Checker, MXToolbox o WhatsMyDNS para verificar que los registros DNS se hayan propagado correctamente a nivel mundial.</li>
+                <li><strong>Comando nslookup:</strong> Desde la terminal ejecutar <code>nslookup tudominio.com</code> para verificar la resolución DNS.</li>
+                <li><strong>Comando dig:</strong> En sistemas Unix/Linux usar <code>dig tudominio.com</code> para obtener información detallada de los registros DNS.</li>
+            </ul>
+
+            <h3>2. Verificación de Certificado SSL</h3>
+            <div class="highlight-box">
+                <p><strong>Puntos a verificar:</strong></p>
+                <ul>
+                    <li>El sitio carga con HTTPS (candado verde en el navegador)</li>
+                    <li>El certificado está vigente y no ha expirado</li>
+                    <li>El certificado corresponde al dominio correcto</li>
+                    <li>No hay advertencias de seguridad en el navegador</li>
+                </ul>
+            </div>
+
+            <h3>3. Prueba de Accesibilidad</h3>
+            <ul>
+                <li>Acceder al sitio desde diferentes redes (WiFi, datos móviles)</li>
+                <li>Verificar que todas las variaciones del dominio funcionen (www.dominio.com y dominio.com)</li>
+                <li>Comprobar la redirección correcta de HTTP a HTTPS</li>
+            </ul>
+        </section>
+
+        <section id="exploradores">
+            <h2>¿Una Aplicación Web se ve Igual en Todos los Exploradores?</h2>
+            <p><strong>Respuesta corta:</strong> No, las aplicaciones web pueden presentar diferencias visuales y funcionales entre diferentes navegadores.</p>
+
+            <h3>Principales Diferencias Entre Navegadores</h3>
+            <ul>
+                <li><strong>Motor de renderizado:</strong> Chrome y Edge usan Blink, Firefox usa Gecko y Safari usa WebKit, lo que puede generar diferencias en la interpretación del CSS y JavaScript.</li>
+                <li><strong>Compatibilidad de características:</strong> No todos los navegadores soportan las mismas características modernas de HTML5, CSS3 y JavaScript al mismo tiempo.</li>
+                <li><strong>Fuentes y tipografía:</strong> La renderización de fuentes puede variar ligeramente entre navegadores.</li>
+                <li><strong>Soporte de APIs:</strong> Algunas APIs web modernas pueden no estar disponibles en todos los navegadores.</li>
+            </ul>
+
+            <h3>Navegadores a Probar</h3>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>Google Chrome</strong> - El más usado mundialmente</li>
+                    <li><strong>Mozilla Firefox</strong> - Popular y con buen soporte de estándares</li>
+                    <li><strong>Microsoft Edge</strong> - Importante en entornos corporativos</li>
+                    <li><strong>Safari</strong> - Fundamental para usuarios de Apple</li>
+                    <li><strong>Opera</strong> - Alternativa con funciones únicas</li>
+                </ul>
+            </div>
+
+            <h3>Herramientas para Testing Cross-Browser</h3>
+            <ul>
+                <li><strong>BrowserStack:</strong> Permite probar en múltiples navegadores y sistemas operativos</li>
+                <li><strong>Can I Use:</strong> Verifica la compatibilidad de características CSS y JavaScript</li>
+                <li><strong>DevTools de navegadores:</strong> Cada navegador tiene herramientas de desarrollo integradas</li>
+            </ul>
+        </section>
+
+        <section id="movil">
+            <h2>¿Cómo se ve una Aplicación Web en un Explorador del Celular?</h2>
+            <p>La visualización en dispositivos móviles es crítica, ya que más del 50% del tráfico web proviene de estos dispositivos. Las aplicaciones web deben adaptarse correctamente a pantallas pequeñas.</p>
+
+            <h3>Métodos de Prueba en Móvil</h3>
+            
+            <h4>1. Herramientas de Desarrollo del Navegador</h4>
+            <div class="highlight-box">
+                <p><strong>Chrome DevTools (F12):</strong></p>
+                <ul>
+                    <li>Click en el ícono de dispositivo móvil (Ctrl + Shift + M)</li>
+                    <li>Seleccionar diferentes dispositivos predefinidos</li>
+                    <li>Ajustar dimensiones personalizadas</li>
+                    <li>Simular orientación (vertical/horizontal)</li>
+                    <li>Probar diferentes velocidades de red</li>
+                </ul>
+            </div>
+
+            <h4>2. Pruebas en Dispositivos Reales</h4>
+            <ul>
+                <li>Probar en smartphones con Android e iOS</li>
+                <li>Verificar en tabletas de diferentes tamaños</li>
+                <li>Comprobar el rendimiento en dispositivos de gama baja</li>
+            </ul>
+
+            <h3>Aspectos Importantes en Móvil</h3>
+            <ul>
+                <li><strong>Diseño Responsivo:</strong> El contenido debe reorganizarse según el tamaño de pantalla</li>
+                <li><strong>Navegación táctil:</strong> Botones y enlaces deben ser fáciles de tocar (mínimo 44x44px)</li>
+                <li><strong>Rendimiento:</strong> Tiempos de carga optimizados para conexiones móviles</li>
+                <li><strong>Orientación:</strong> La app debe funcionar tanto en vertical como horizontal</li>
+                <li><strong>Formularios:</strong> Deben ser fáciles de completar con teclado virtual</li>
+            </ul>
+        </section>
+
+        <section id="elementos">
+            <h2>¿Qué Elementos se Deben Probar en una Aplicación Web?</h2>
+            
+            <h3>1. Funcionalidad</h3>
+            <ul>
+                <li><strong>Enlaces:</strong> Verificar que todos los enlaces funcionen y no estén rotos</li>
+                <li><strong>Formularios:</strong> Validar campos, envío de datos y mensajes de error</li>
+                <li><strong>Botones:</strong> Comprobar que todos los botones ejecuten las acciones correctas</li>
+                <li><strong>Búsqueda:</strong> Si existe, debe retornar resultados relevantes</li>
+                <li><strong>Login/Registro:</strong> Validar autenticación y manejo de sesiones</li>
+            </ul>
+
+            <h3>2. Interfaz de Usuario (UI)</h3>
+            <ul>
+                <li><strong>Layout:</strong> Verificar que el diseño se vea correcto en todas las resoluciones</li>
+                <li><strong>Imágenes:</strong> Comprobar que todas las imágenes carguen correctamente</li>
+                <li><strong>Tipografía:</strong> Verificar que las fuentes sean legibles y consistentes</li>
+                <li><strong>Colores:</strong> Asegurar contraste adecuado para accesibilidad</li>
+                <li><strong>Animaciones:</strong> Probar que las animaciones funcionen suavemente</li>
+            </ul>
+
+            <h3>3. Rendimiento</h3>
+            <div class="highlight-box">
+                <p><strong>Métricas importantes:</strong></p>
+                <ul>
+                    <li><strong>Tiempo de carga:</strong> La página debe cargar en menos de 3 segundos</li>
+                    <li><strong>First Contentful Paint (FCP):</strong> Primer elemento visible</li>
+                    <li><strong>Largest Contentful Paint (LCP):</strong> Elemento principal cargado</li>
+                    <li><strong>Time to Interactive (TTI):</strong> Tiempo hasta que la página es interactiva</li>
+                </ul>
+            </div>
+
+            <h3>4. Seguridad</h3>
+            <ul>
+                <li><strong>HTTPS:</strong> Verificar certificado SSL válido</li>
+                <li><strong>Validación de inputs:</strong> Protección contra inyección SQL y XSS</li>
+                <li><strong>Cookies:</strong> Manejo seguro de información sensible</li>
+                <li><strong>Headers de seguridad:</strong> Content Security Policy, X-Frame-Options, etc.</li>
+            </ul>
+
+            <h3>5. Compatibilidad y Accesibilidad</h3>
+            <ul>
+                <li><strong>Cross-browser:</strong> Probar en Chrome, Firefox, Safari, Edge</li>
+                <li><strong>Responsive:</strong> Verificar en móvil, tablet y desktop</li>
+                <li><strong>Screen readers:</strong> Navegación con lectores de pantalla</li>
+                <li><strong>Navegación por teclado:</strong> Posibilidad de usar Tab y Enter</li>
+                <li><strong>Contraste de colores:</strong> Cumplir con WCAG 2.1</li>
+            </ul>
+
+            <h3>6. SEO y Metadatos</h3>
+            <ul>
+                <li><strong>Meta tags:</strong> Title, description, keywords</li>
+                <li><strong>Open Graph:</strong> Para compartir en redes sociales</li>
+                <li><strong>Sitemap:</strong> Archivo sitemap.xml accesible</li>
+                <li><strong>Robots.txt:</strong> Configuración correcta para buscadores</li>
+            </ul>
+
+            <h3>Herramientas Recomendadas para Pruebas</h3>
+            <div class="code-box">
+• Google Lighthouse - Auditoría completa de calidad
+• GTmetrix - Análisis de rendimiento
+• WAVE - Evaluación de accesibilidad
+• W3C Validator - Validación de HTML/CSS
+• Google PageSpeed Insights - Optimización de velocidad
+• BrowserStack - Testing cross-browser
+• Responsive Design Checker - Pruebas responsive
+            </div>
+        </section>
+
+        <section id="conclusiones">
+            <h2>Conclusiones</h2>
+            <p>La realización de pruebas de funcionalidad en aplicaciones web desplegadas en internet es un proceso integral que requiere atención a múltiples aspectos técnicos. La verificación de dominios, la compatibilidad entre navegadores, la optimización para dispositivos móviles y la validación exhaustiva de elementos son pilares fundamentales para garantizar la calidad del producto final.</p>
+            
+            <p>Hemos comprobado que las aplicaciones web no se comportan de manera idéntica en todos los navegadores debido a las diferencias en los motores de renderizado y el soporte de características modernas. Por ello, es imperativo realizar pruebas cross-browser sistemáticas que aseguren una experiencia consistente para todos los usuarios.</p>
+            
+            <p>La visualización en dispositivos móviles ha demostrado ser crítica en el desarrollo web actual. Las herramientas de desarrollo de los navegadores facilitan la simulación de diferentes dispositivos, pero las pruebas en hardware real siguen siendo esenciales para detectar problemas específicos de cada plataforma.</p>
+            
+            <p>Los elementos a probar en una aplicación web abarcan desde la funcionalidad básica hasta aspectos avanzados de seguridad, rendimiento y accesibilidad. El uso de herramientas especializadas como Lighthouse, GTmetrix y validadores de W3C proporciona métricas objetivas que guían el proceso de optimización.</p>
+            
+            <p>Finalmente, este ejercicio ha permitido comprender que las pruebas de funcionalidad no son una actividad puntual, sino un proceso continuo que debe integrarse en cada fase del desarrollo. Las competencias adquiridas en esta evidencia son fundamentales para el perfil profesional de un Analista y Desarrollador de Sistemas de Información, preparándonos para entregar productos web de alta calidad que satisfagan las expectativas de los usuarios y cumplan con los estándares de la industria.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 SENA - Centro de la Tecnología de la Manufactura Avanzada</p>
+        <p>Análisis y Desarrollo de Sistemas de Información (ADSO)</p>
+        <p>Evidencia: GA10-220501097-AA7-EV01</p>
+    </footer>
+
+    <script>
+        // Smooth scroll para la navegación
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Resaltar sección activa en la navegación
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.style.background = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.background = '#34495e';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
